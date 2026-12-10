@@ -1,1 +1,1 @@
-# sockshop-gitops
+# Sock Shop GitOps
