@@ -1,0 +1,22 @@
+replicaCount: 1
+
+probes:
+  readiness:
+    enabled: true
+    initialDelaySeconds: 3
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 3
+
+  liveness:
+    enabled: true
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 2
+    failureThreshold: 3
+
+gateway:
+  enabled: true
+  name: sockshop-gateway
+  sectionName: https
+  hostname: sockshop.test

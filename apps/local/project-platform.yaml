@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+
+spec:
+  description: Shared platform infrastructure
+
+  sourceRepos:
+    - git@github.com:Hai-NT/sockshop-gitops.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: default
+
+  clusterResourceWhitelist:
+    - group: gateway.networking.k8s.io
+      kind: GatewayClass
+
+    - group: storage.k8s.io
+      kind: StorageClass
+
+  namespaceResourceWhitelist:
+    - group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+
+    - group: bitnami.com
+      kind: SealedSecret

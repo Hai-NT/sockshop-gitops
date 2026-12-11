@@ -1,0 +1,21 @@
+replicaCount: 1
+
+image:
+  repository: mongo
+  tag: 7
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 27017
+  targetPort: 27017
+
+
+persistentVolumeClaim:
+  name: user-db-pvc
+  accessModes: ReadWriteOnce
+  storageClassName: standard 
+  requests:
+    storage: 1Gi
+
+containerPort: 27017

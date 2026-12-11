@@ -1,0 +1,58 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: sockshop-appset
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - matrix:
+        generators:
+          - git:
+              repoURL: git@github.com:Hai-NT/sockshop-gitops.git
+              revision: main
+              directories:
+                - path: charts/*
+                - path: charts/payment
+                  exclude: true
+
+          - list:
+              elements:
+                - env: dev
+
+  template:
+    metadata:
+      name: '{{ .path.basename }}-{{ .env }}'
+      labels:
+        environment: '{{ .env }}'
+        service: '{{ .path.basename }}'
+
+    spec:
+      project: 'sockshop-{{ .env }}'
+
+      source:
+        repoURL: git@github.com:Hai-NT/sockshop-gitops.git
+        targetRevision: main
+        path: '{{ .path.path }}'
+
+        helm:
+          releaseName: '{{ .path.basename }}'
+          valueFiles:
+            - 'values-{{ .env }}.yaml'
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{ .env }}'
+
+      syncPolicy:
+        automated:
+          enabled: false
+          prune: false
+          selfHeal: false
+
+  syncPolicy:
+    preserveResourcesOnDeletion: true

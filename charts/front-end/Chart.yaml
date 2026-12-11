@@ -1,0 +1,6 @@
+apiVersion: v2
+name: carts 
+description: Helm chart for the Sock Shop front-end service
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

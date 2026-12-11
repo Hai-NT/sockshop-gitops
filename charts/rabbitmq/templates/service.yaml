@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: {{ .Release.Name }}
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  ports:
+  - name: amqp
+    port: {{ .Values.amqpPort }}
+    protocol: TCP
+    targetPort: {{ .Values.amqpPort }}
+  - name: management
+    port: {{ .Values.managementPort }}
+    protocol: TCP
+    targetPort: {{ .Values.managementPort }}    
+  selector:
+    app: {{ .Release.Name }}
+  type: {{ .Values.service.type }}

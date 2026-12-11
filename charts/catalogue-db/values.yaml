@@ -1,0 +1,52 @@
+deployment:
+  name: catalogue-db-deployment
+  replica: 1
+  image:
+    repository: mysql
+    tag: 8.0
+    pullPolicy: IfNotPresent
+    containerPort: 3306
+  volummeMounts:
+    mountPath: /data/db
+    mountName: catalogue-db-pv
+    mountInitPath: /docker-entrypoint-initdb.d/dump.sql
+
+service:
+  name: catalogue-db-service
+  type: ClusterIP
+  port: 3306
+  targetPort: 3306
+
+configMap:
+  name: catalogue-db-configmap
+  data:
+    MYSQL_DATABASE: "socksdb"
+    MYSQL_USER: "catalogue_user"
+secret:
+  name: catalogue-db-secret
+  data:
+    MYSQL_PASSWORD: "default_password"
+    MYSQL_ROOT_PASSWORD: "root"
+
+persistentVolumeClaim:
+  accessModes: ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+
+persistentVolume:
+  enabled: true
+  name: catalogue-db-pv 
+  storageClassName: standard
+  accessModes: ReadWriteOnce
+  capacity:
+    storage: 1Gi
+  hostPath: /data/catalogue-db
+
+sealedsecret:
+  enabled: true
+  name: catalogue-db-demo-secret
+  encryptedData:
+    MYSQL_PASSWORD: AgB12bUf7iWDi+KfE5fwN3SChwrltbmnUWW/lqunXns55AnF4Uq+0ACnERfC1EfBtk/qIFbrXjfkCjhTpz9WegDDgE8asf7s03Tx6m3o3H8oDnapxmKxBw0aLZMJbK0EFV/36sQcI9BPD3Y0/HYo3Z2f2yHHfsl1T5m9lKoCDwruxixUnZu3BQoO0dBjx0yRunErKfdr+2TrexWdb9Qr/eP0GmuggQNnyp+upT2k+O7MQ5vTy5V/GaQaU4P2FAjUFuAKBCjelUhO42CPNEq9JUXY65Oo/f9Fnm09sMUAg1QBWH/zpeD3O/G9U5r17hAKcUn4leuOZFhXBxHzBPxu43n6Q36nJE32fT9c+e1TqrOQHpnRrKd3nhfzzfEQ6tNxSYcr4C14BxgXaJLN7BAeeEAJtp1Lxmkee97aqqqSuKKZGya+Nm9q+CHDQFjL7qxgLWhO00KPMKKBmL2eni8JP++0u+Q8ezBWNBb10T8WTZHN+r70TVHurAv5J15898jg7hEaOsIz6E9H58WLQSyVYEAH3Pg5QZFycHuMI6othVpToWLImBKEwif6YTsyXdKvEm6XOsYYBH7AZcIORUNJTsFx3JJ7Z61qsodBOxP1+XsKbf7r6z4BiFaTihRiol0YRNjmTB6gHkKsJNiedbCmerLoyBgphPEp48vouKtrnEUjpR5tu4cwwLWB1zg7EZzU5DTxKdNrECSXwayIrZVmjx24
+    MYSQL_ROOT_PASSWORD: AgBpYH62zdlyTRkrxOa2Yd2pQWLhqf7+vGS70fUtetCe0/i40dUIiljCDlL/t3AvUW6AI44Aik83fugikhdJsa8nJq6mn21ogOh9rqOsYqFB/VENiDYITGYukkh9tCRpx5Ro7BYMWXMPkYyOzNmikA2Dqp00xLtFJcubfkDLfnw91HL9f0R7DIjiuCEaTKQ1DanLwUH4e6EBQA4ifaCFvcnQa/eGDQE37Q30l8ZLNhf771pA6h03eShA9K2MegLw3Pu94uxtbRF5rNYWhfFpNwTVpMfW9kl8M3UgbKqH5CAZltj5cf0YYyVyQAFJD7ZRR55Omw4BvwuGa9/uEOxH4K64WkvdbpQKyF9cPHoWCpGJkCk0uDI6SYhLJAC3ZAovlUkuwgx8eP3ONlOc4fVNA4TMWXBtm+OWGMVlmT1f0mYQhcFq+zSeaIud2dX80pXFS2qPYcvcJ+KiyNIV/zYly9E64rd9+H+U50HDahEcx5UJ/9DUq+eYBLFdPigh2jajimm1E+XoayRusF8OYBF6OX3M2Ky4w7qvBv828yOOycpZw4Z/nOvG84u8Lx8w/FcyzJPGIkvAyzRK86aE0jPMY4Oi1TGAaTZk3/WLDRKskNFlAsOcws8Mk9mJykPXAeW6WSdVE6UKYajbXl07hPqTHtLjCjlJVoOsmsc4sIn6LWxE3C0bQymzwC7mT1OrWrbLnUafN24K
+   

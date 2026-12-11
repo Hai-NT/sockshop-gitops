@@ -1,0 +1,15 @@
+replicaCount: 1
+
+image:
+  repository: mongo
+  tag: 7
+  pullPolicy: IfNotPresent
+
+persistentVolumeClaim:
+  name: orders-db-pvc
+  accessModes: ReadWriteOnce
+  storageClassName: standard
+  requests:
+    storage: 1Gi
+
+containerPort: 27017

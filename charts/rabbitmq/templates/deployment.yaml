@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: {{ .Release.Name }}
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  strategy:    
+    type: {{ .Values.strategy.type }}
+    rollingUpdate:
+    maxUnavailable: {{ .Values.strategy.rollingUpdate.maxUnavailable }}
+    maxSurge: {{ .Values.strategy.rollingUpdate.maxSurge }}    
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}
+    spec:
+      containers:
+      - image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        name: {{ .Release.Name }}
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        ports:
+      {{- range .Values.containerPort }}
+        - containerPort: {{ . }}
+      {{- end }}

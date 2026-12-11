@@ -1,0 +1,67 @@
+# .Release.Name get from ArgoCD app name.
+
+replicaCount: 1
+
+image:
+  repository: ghcr.io/hai-nt/microservices-sockshop/payment
+  tag: "c126bbd2d5267f93cf7706e7af9ecd2b3d5b580d"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+containerPort: 8080
+
+imagePullSecrets:
+  - name: ghcr-secret
+
+#probes attributes depends on the time pod start to set suit value
+    #initialDelaySeconds: probes will start after initialDelaySeconds
+    #periodSeconds: probes will send request on each periodSeconds
+    #timeoutSeconds: if service is requested is not response for "timeoutSeconds". it will count 1 failureThreshold
+    #failureThreshold: if the request fails on failureThreshold times. readiness will prevent svc to recieve traffic, liveness will restart svc.
+probes:
+  readiness:
+    enabled: true
+    initialDelaySeconds: 3
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 3
+
+  liveness:
+    enabled: true
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 2
+    failureThreshold: 3
+
+
+    #RollingUpdate: scale gradually with maxSurge pod. keep no pod unavailable. 
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 0
+    maxSurge: 1
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi 
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 50
+
+networkPolicy:
+  enabled: true
+  ingress:
+    allowedApps:
+      - orders
+
+

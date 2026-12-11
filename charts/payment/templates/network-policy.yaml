@@ -1,0 +1,28 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: "{{ .Release.Name }}-ingress"
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: {{ .Release.Name }}
+
+  policyTypes:
+    - Ingress
+
+#for simple matching use "matchLabels", for flexible logic use "matchExpressions" 
+  ingress:
+    - from:
+        - podSelector:
+            matchExpressions:
+              - key: app
+                operator: In #In, NotIn, Exists, DoesNotExists
+                values:
+                {{- toYaml .Values.networkPolicy.ingress.allowedApps | nindent 18}}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.containerPort }}
+
+{{- end }}

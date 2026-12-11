@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: {{ .Release.Name }}
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+spec:
+  replicas: {{ .Values.deployment.replica }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }} 
+    spec:
+      containers:
+      - image: "{{ .Values.deployment.image.repository }}:{{ .Values.deployment.image.tag }}" 
+        name: {{ .Release.Name }}
+        imagePullPolicy: Always 
+        env:
+        {{- range $key, $value := .Values.configMap.data }}
+        - name: {{ $key }}
+          valueFrom:
+            configMapKeyRef:
+              name: {{ $.Values.configMap.name }}
+              key: {{ $key }}  
+      {{- end }}
+        {{- range $key, $value := .Values.sealedsecret.encryptedData }}
+        - name: {{ $key }}
+          valueFrom:
+            secretKeyRef:
+              name: {{ $.Values.sealedsecret.name }}
+              key: {{ $key }}
+      {{- end }}
+        ports:
+        - containerPort: {{ .Values.deployment.image.containerPort }}
+        volumeMounts:
+        - mountPath: {{ .Values.deployment.volummeMounts.mountPath }}
+          name: {{ .Release.Name }}-pv
+        - mountPath: {{ .Values.deployment.volummeMounts.mountInitPath }}
+          name: {{ .Release.Name }}-init-sql
+          subPath: dump.sql
+      volumes:
+      - name: {{ .Release.Name }}-pv
+        persistentVolumeClaim:
+          claimName: {{ .Release.Name }}-pvc
+      - name: {{ .Release.Name }}-init-sql
+        configMap:
+          name: {{ .Release.Name }}-init

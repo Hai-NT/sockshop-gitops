@@ -1,0 +1,40 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/hai-nt/microservices-sockshop/carts
+  tag: "de367839c970012491f79ec8d0f87c8005745cea"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+containerPort: 8081
+imagePullSecrets:
+  - name: ghcr-secret
+
+probes:
+  readiness:
+    enabled: true
+    initialDelaySeconds: 3
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 3
+
+  liveness:
+    enabled: true
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 2
+    failureThreshold: 3
+
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 0
+    maxSurge: 1
+
+tracing:
+  enabled: true
+  endpoint: "http://tempo.monitoring.svc.cluster.local:9411/api/v2/spans"
+  samplingProbability: "1.0"
