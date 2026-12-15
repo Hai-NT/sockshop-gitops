@@ -1,5 +1,4 @@
 replicaCount: 1
-
 resources:
   requests:
     cpu: 50m
@@ -7,9 +6,10 @@ resources:
   limits:
     cpu: 200m
     memory: 128Mi
-
 autoscaling:
   enabled: false
-
 pdb:
   enabled: false
+image:
+  repository: ghcr.io/hai-nt/microservices-sockshop/payment
+  tag: 64e498c1fa35403c2134855e03f8f47b14e89aab
