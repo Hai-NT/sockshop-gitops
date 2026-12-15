@@ -10,19 +10,32 @@ spec:
     - missingkey=error
 
   generators:
-    - matrix:
-        generators:
-          - git:
-              repoURL: git@github.com:Hai-NT/sockshop-gitops.git
-              revision: main
-              directories:
-                - path: charts/*
-                - path: charts/payment
-                  exclude: true
+  # All services in development
+  - matrix:
+      generators:
+        - git:
+            repoURL: git@github.com:Hai-NT/sockshop-gitops.git
+            revision: main
+            directories:
+              - path: charts/*
 
-          - list:
-              elements:
-                - env: dev
+        - list:
+            elements:
+              - env: dev
+
+  # Payment promotion exercise
+  - matrix:
+      generators:
+        - git:
+            repoURL: git@github.com:Hai-NT/sockshop-gitops.git
+            revision: main
+            directories:
+              - path: charts/payment
+
+        - list:
+            elements:
+              - env: staging
+
 
   template:
     metadata:
