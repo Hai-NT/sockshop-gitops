@@ -2,13 +2,13 @@ apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   name: {{ .Release.Name }}
-  namespace: monitoring
+  namespace: {{ .Release.Namespace }} 
   labels:
     release: monitoring
 spec:
   namespaceSelector:
     matchNames:
-      - default
+      - {{ .Release.Namespace | quote }} 
   #select service label. it's not deployment label
   selector:
     matchLabels:

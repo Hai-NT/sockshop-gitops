@@ -2,31 +2,48 @@ apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
   name: payment-recording-rules
-  namespace: monitoring
+  namespace: {{ .Release.Namespace }} 
   labels:
     release: monitoring
 spec:
   groups:
-    - name: payment.recording
+    - name: payment.{{ .Release.Namespace }}.recording
       rules:
         - record: payment:request_rate:5m
           expr: |
-            sum(rate(payment_requests_total[5m]))
-
+            sum by (namespace) (
+              rate(payment_requests_total{
+                namespace="{{ .Release.Namespace }}"
+              }[5m])
+            )
         - record: payment:success_rate:5m
           expr: |
-            sum(rate(payment_requests_total{status="success"}[5m]))
+            expr: |
+            sum by (namespace) (
+              rate(payment_requests_total{
+                namespace="{{ .Release.Namespace }}",
+                status="success"
+              }[5m])
+            )
             /
-            sum(rate(payment_requests_total[5m]))
-
+            sum by (namespace) (
+              rate(payment_requests_total{
+                namespace="{{ .Release.Namespace }}"
+              }[5m])
+            )
         - record: payment:latency_p95:5m
           expr: |
             histogram_quantile(
               0.95,
-              sum(rate(payment_request_duration_seconds_bucket[5m])) by (le)
+              sum by (namespace, le) (
+                rate(payment_request_duration_seconds_bucket{
+                  namespace="{{ .Release.Namespace }}"
+                }[5m])
+              )
             )
-
         - record: payment:error_rate:5m
           expr: |
-            1 - payment:success_rate:5m 
+            1 - payment:success_rate:5m{
+              namespace="{{ .Release.Namespace }}"
+            }
             
