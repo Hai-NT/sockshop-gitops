@@ -16,4 +16,9 @@ pdb:
   minAvailable: 1
 image:
   repository: "ghcr.io/hai-nt/microservices-sockshop/payment"
-  tag: "64e498c1fa35403c2134855e03f8f47b14e89aab"
+  tag: "bf354f2b0dfb156c4c38aedc8fffad81a5c16843"
+networkPolicy:
+  enabled: false
+  ingress:
+    allowedApps:
+      - orders
