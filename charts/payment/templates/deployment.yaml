@@ -64,12 +64,7 @@ spec:
         - containerPort: {{ .Values.containerPort }}
         imagePullPolicy: {{ .Values.image.pullPolicy }}
         resources:
-          requests:
-            cpu: {{ .Values.resources.requests.cpu }}
-            memory: {{ .Values.resources.requests.memory }}
-          limits:
-            cpu: {{ .Values.resources.limits.cpu }}
-            memory: {{ .Values.resources.limits.memory }}
+          {{- toYaml .Values.resources | nindent 12 }}
         {{- if .Values.probes.readiness.enabled }}
         readinessProbe:
           tcpSocket:
