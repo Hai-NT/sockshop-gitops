@@ -1,4 +1,4 @@
-replicaCount: 3
+replicaCount: 2
 
 resources:
   requests:
@@ -9,11 +9,19 @@ resources:
     memory: 512Mi
 
 autoscaling:
-  enabled: true
-  minReplicas: 3
-  maxReplicas: 10
-  targetCPUUtilizationPercentage: 70
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 70    
 
 pdb:
-  enabled: true
-  minAvailable: 2
+  enabled: false
+  minAvailable: 1
+image:
+  repository: "ghcr.io/hai-nt/microservices-sockshop/payment"
+  tag: "bf354f2b0dfb156c4c38aedc8fffad81a5c16843"
+networkPolicy:
+  enabled: false
+  ingress:
+    allowedApps:
+      - orders
