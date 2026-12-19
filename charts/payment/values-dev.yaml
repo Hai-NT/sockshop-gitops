@@ -11,5 +11,5 @@ autoscaling:
 pdb:
   enabled: false
 image:
-  repository: ghcr.io/hai-nt/microservices-sockshop/payment
-  tag: bf354f2b0dfb156c4c38aedc8fffad81a5c16843
+  repository: asia-southeast1-docker.pkg.dev/personal-lab-517308/sockshop/payment
+  tag: 1c4282fd9f3a60704b36a3386e85445a4b1a016f
