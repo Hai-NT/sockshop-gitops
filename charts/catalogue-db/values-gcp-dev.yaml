@@ -32,7 +32,7 @@ persistentVolumeClaim:
 persistentVolume:
   enabled: true
   name: catalogue-db-pv 
-  storageClassName: standard
+  storageClassName: standard-rwo
   accessModes: ReadWriteOnce
   capacity:
     storage: 1Gi

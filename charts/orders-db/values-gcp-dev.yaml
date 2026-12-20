@@ -8,7 +8,7 @@ image:
 persistentVolumeClaim:
   name: orders-db-pvc
   accessModes: ReadWriteOnce
-  storageClassName: standard
+  storageClassName: standard-rwo
   requests:
     storage: 1Gi
 

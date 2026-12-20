@@ -14,7 +14,7 @@ service:
 persistentVolumeClaim:
   name: user-db-pvc
   accessModes: ReadWriteOnce
-  storageClassName: standard 
+  storageClassName: standard-rwo 
   requests:
     storage: 1Gi
 
