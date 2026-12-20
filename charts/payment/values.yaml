@@ -63,5 +63,6 @@ networkPolicy:
   ingress:
     allowedApps:
       - orders
-
+imagePullSecrets:
+  - name: ghcr-secret
 

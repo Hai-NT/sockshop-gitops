@@ -38,10 +38,10 @@ spec:
           labelSelector:
             matchLabels:
               app: {{ .Release.Name }}    
+      {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
-      {{- range .Values.imagePullSecrets }}
-        - name: {{ .name }}
-      {{- end }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }} 
 
       #wait for up to 30s. if still running, container get SIGKILL 
       terminationGracePeriodSeconds: 30

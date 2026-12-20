@@ -16,8 +16,6 @@ args:
   link_domain: user  
 
 containerPort: 80
-imagePullSecrets:
-  - name: ghcr-secret
 
 probes:
   readiness:
@@ -39,3 +37,5 @@ strategy:
   rollingUpdate:
     maxUnavailable: 0
     maxSurge: 1
+imagePullSecrets:
+  - name: ghcr-secret

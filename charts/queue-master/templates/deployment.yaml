@@ -20,9 +20,9 @@ spec:
       labels:
         app: {{ .Release.Name }}
     spec:
+      {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
-      {{- range .Values.imagePullSecrets }}
-        - name: {{ .name }}
+        {{- toYaml . | nindent 8 }}
       {{- end }}
       containers:
       - image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"

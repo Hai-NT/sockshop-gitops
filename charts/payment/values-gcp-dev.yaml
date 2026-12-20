@@ -1,0 +1,17 @@
+replicaCount: 1
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+autoscaling:
+  enabled: false
+pdb:
+  enabled: false
+image:
+  repository: asia-southeast1-docker.pkg.dev/personal-lab-517308/sockshop/payment
+  tag: 1c4282fd9f3a60704b36a3386e85445a4b1a016f
+
+imagePullSecrets: []
