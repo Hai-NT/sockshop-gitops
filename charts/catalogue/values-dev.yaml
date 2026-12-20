@@ -1,10 +1,8 @@
 replicaCount: 1
-
 image:
-  repository: ghcr.io/hai-nt/microservices-sockshop/catalogue
-  tag: "02cbb0d163d73b6d8108d13250da7568a063be2e"
+  repository: asia-southeast1-docker.pkg.dev/personal-lab-517308/sockshop/catalogue
+  tag: "1c4282fd9f3a60704b36a3386e85445a4b1a016f"
   pullPolicy: IfNotPresent
-
 probes:
   readiness:
     enabled: true
@@ -12,7 +10,6 @@ probes:
     periodSeconds: 5
     timeoutSeconds: 2
     failureThreshold: 3
-
   liveness:
     enabled: true
     initialDelaySeconds: 10
@@ -26,15 +23,12 @@ strategy:
     maxSurge: 1
 secret:
   name: catalogue-db-demo-secret
-
 #can disable or enable on different environment  
 tracing:
   enabled: true
   endpoint: "http://tempo.monitoring.svc.cluster.local:9411/api/v2/spans"
-
 sealedsecret:
   enabled: true
   name: catalogue-db-demo-secret
   encryptedData:
     MYSQL_PASSWORD: AgAZhe/ry3zUv7cWTQwp+ZiSaC0JhTv6FFbXZE9zrZN9QqqQyyDeQndPcty3Rgjur7iPdnrNoHPn7Z4ZB+UEHLkdxrOZlm7KeoHH0WCa56N8NJRHGVtKIXS5qEGOLn2XxHMXhVsM/iCUrhCq6hSMdbzrWGgmjJKOT1xfg+tMPN4K5RWG40V6lmUp/owNEmvrs0iL1/Rk/+NNBpE51t6Dayec463x+kTq0xcbAdPLuL3FlW3Wkvndf4e803Bs+zocNfF8XpmMdsHt8Ha0xkXKYUQjIz1M74nLcE5fAI/e2dWSTUW78kBRW3/fW9up0QFycBSfiuc1Y2wbOj7Yq6dDuocOivpcKPU8BrHbYwh5jeIVWQGHmWU9vb7jgooBqtmNJbL5gxmyTZrZuByKddBpqUs9h55GtW1dPNTNgZqSDhX3vRh3l4UvH5vJ2Ca7W4+hrzYeSveNVSzDj3VX5uipgfcvzo2gTtBdbHAdBPMRhmkloA3D1AKTm2FfMeqhnn7IlLYrEiNFmLyeZ75Fd9gvxLLWuuiRfAEq6TW2uvsHY7ZyXosTV05WhRMx+PGUsqkqYZzcyHLXDpqAxUdHf0iwj7dZ+7Q8meB8sJS4F4yG6EqmQ5eT/xfL3wGWutR68laqoed+qNO5zl6QkQtYNHJHMkNFppU4AaVSkEbFLLxpxmqmH5jUmkjeY5R3fu6PDMhtBlNqIoog7MruyBV6TezzZxA9
-

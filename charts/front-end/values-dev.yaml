@@ -1,5 +1,4 @@
 replicaCount: 1
-
 probes:
   readiness:
     enabled: true
@@ -7,16 +6,17 @@ probes:
     periodSeconds: 5
     timeoutSeconds: 2
     failureThreshold: 3
-
   liveness:
     enabled: true
     initialDelaySeconds: 10
     periodSeconds: 10
     timeoutSeconds: 2
     failureThreshold: 3
-
 gateway:
   enabled: true
   name: sockshop-gateway
   sectionName: https
   hostname: sockshop.test
+image:
+  repository: asia-southeast1-docker.pkg.dev/personal-lab-517308/sockshop/front-end
+  tag: 1c4282fd9f3a60704b36a3386e85445a4b1a016f
