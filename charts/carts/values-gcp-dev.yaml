@@ -22,3 +22,7 @@ image:
   tag: 1c4282fd9f3a60704b36a3386e85445a4b1a016f
 
 imagePullSecrets: []
+
+pdb:
+  enabled: false
+  minAvailable: 1

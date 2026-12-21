@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: git@github.com:Hai-NT/sockshop-gitops.git
     targetRevision: main
-    path: apps/gke
+    path: apps/gcp
 
   destination:
     server: https://kubernetes.default.svc
