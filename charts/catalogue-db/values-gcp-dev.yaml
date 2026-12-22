@@ -39,7 +39,7 @@ persistentVolume:
   hostPath: /data/catalogue-db
 
 existingSecrets:
-  - name: catalogue-db-credentials
-    keys:
-      - MYSQL_PASSWORD
-      - MYSQL_ROOT_PASSWORD
+  name: catalogue-db-credentials
+  keys:
+    - MYSQL_PASSWORD
+    - MYSQL_ROOT_PASSWORD
