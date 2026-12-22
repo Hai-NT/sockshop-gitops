@@ -29,6 +29,6 @@ tracing:
   enabled: true
   endpoint: "http://tempo.monitoring.svc.cluster.local:9411/api/v2/spans"
 existingSecrets:
-  - name: catalogue-db-credentials
-    keys:
-      - MYSQL_PASSWORD
+  name: catalogue-db-credentials
+  keys:
+    - MYSQL_PASSWORD
