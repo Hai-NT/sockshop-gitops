@@ -27,14 +27,14 @@ spec:
             configMapKeyRef:
               name: {{ $.Values.configMap.name }}
               key: {{ $key }}  
-      {{- end }}
-        {{- range $key, $value := .Values.sealedsecret.encryptedData }}
-        - name: {{ $key }}
+        {{- end }}
+        {{- range .Values.existingSecrets.keys }}
+        - name: {{ . | quote }}
           valueFrom:
             secretKeyRef:
-              name: {{ $.Values.sealedsecret.name }}
-              key: {{ $key }}
-      {{- end }}
+              name: {{ $.Values.existingSecrets.name | quote }}
+              key: {{ . | quote }}
+        {{- end }}
         ports:
         - containerPort: {{ .Values.deployment.image.containerPort }}
         volumeMounts:
