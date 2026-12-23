@@ -1,3 +1,4 @@
+{{- if .Values.monitoring.enabled }}
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
@@ -46,4 +47,4 @@ spec:
             1 - payment:success_rate:5m{
               namespace="{{ .Release.Namespace }}"
             }
-            
+{{- end }} 
