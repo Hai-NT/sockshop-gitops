@@ -23,5 +23,5 @@ networkPolicy:
     allowedApps:
       - orders
 monitoring:
-  enabled: true
+  enabled: false 
 
