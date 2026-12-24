@@ -10,12 +10,14 @@ spec:
 
   sourceRepos:
     - https://bitnami.github.io/sealed-secrets
+    - https://prometheus-community.github.io/helm-charts  #retrieve prometheus helm chart from this repo
     - git@github.com:Hai-NT/sockshop-gitops.git
 
   destinations:
     - server: https://kubernetes.default.svc
       namespace: kube-system
-
+    - namespace: monitoring #deploy monitoring workload
+      server: https://kubernetes.default.svc
   clusterResourceWhitelist:
     - group: apiextensions.k8s.io
       kind: CustomResourceDefinition
@@ -23,3 +25,10 @@ spec:
       kind: ClusterRole
     - group: rbac.authorization.k8s.io
       kind: ClusterRoleBinding
+    - group: ""
+      kind: Namespace       #allow explicit namespace resources
+    - group: admissionregistration.k8s.io #validate support Prometheus CRDs
+      kind: ValidatingWebhookConfiguration
+
+    - group: admissionregistration.k8s.io #
+      kind: MutatingWebhookConfiguration
